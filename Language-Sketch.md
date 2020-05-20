@@ -1,44 +1,69 @@
 # ChordScript sketch
 
-## First, sounds are defined
-* ### Could be a sample (wav)
+## Sounds definition
+* ### Sample (wav)
 ```
-a = sample(bass)
-b = sample('myGuitarSample.wav')
+sound a = sample(bass)
+sound b = sample('myGuitarSample.wav')
 ```
 
-* ### Or a function defined by user
+* ### Pre-defined function
 ```
-c = myFunction
+sound c = squared;
+```
+
+* ### Function defined by user
+```
+sound c = myFunction
 ```
 
 ## Sound modifications
 
+* ### Envelope
 ```
-# Your sounds could be modified with effects, envelopes, filters, etc
-
 a.decay(ratio).sustain(ratio)
+```
+* ### Filters
+```
 b.lowpassfiler(order,fc)
 ```
-
-## Grouping of sounds
-
+* ### Effects
 ```
-myGroup = group([a,b,snare,kick])
-
-# Grouping is useful for setting parameters for several sounds at once
-
-myGroup.bpm(110)
-myGroup.reverb(hall)
-
+b.reverb(hall)
+```
+* ### Apply your own effects!
+```
+b.effect((argv)myEffect)
 ```
 
-## Setting what to do
+## Notes nomenclature
+```
+1 whole = W
+2 half = H
+3 = 1+2 dotted whole
+4 quarter = Q
+..
+6 = 2+4 dotted half
+..
+8 eighth = E
+..
+12 = 4+8 dotted quarter
+..
+16 sixteenth = S
+32 thirty second = TS
+64 sixty fourth = SF
+
+.3 triplet
+```
+## Playing music
 
 * ### A sound could play a loop
 ```
 a.loop(
-    {<S>,4},{<>,4},{<S>,4},{<>,4}
+    {<S>,4},
+    {<>,4},
+    {<S>,4},
+    {<>,4}
 )
 ```
 
@@ -51,7 +76,17 @@ a.play(
 )
 ```
 
-### Single parts could be grouped in a `part` to use it later
+## Grouping of sounds
+Grouping is useful for setting parameters for several sounds at once
+```
+group myGroup = [a,b,snare,kick]
+
+myGroup.bpm(110)
+myGroup.reverb(hall)
+
+```
+
+### Single sections could be grouped in a `part` to use it later
 ```
 part verse = [
     {<A3,C3,E2>,Q},
@@ -60,9 +95,39 @@ part verse = [
     {<C3,E3,G3>,E+TS}, #This is the way to make a ligature of notes
     {<S>,S+TS} # The same way for silences
 ]
+
+part chorus = [
+  {<F#3,B3,D#2>,4}.envelope({0.0,0.0},{0.2,1.0},{0.5,0.8},{0.7,0.4},{1.0,0.4}),
+  {<G3,D3,B3>,4}.envelope(function), #Same as applying an LFO
+  {<C3,E3,G3>,4}.attack(0.3).release(1.0),
+  {<C3,E3,G3>,4}
+]
 ```
-### At the same time, parts could be joined in a `musicSheet`
+### Then, parts could be combined and/or played
 ```
-musicSheet mySong = [verse * 2, chorus, verse]
+part mySong = [verse * 2, chorus, verse]
 a.play(song)
 ```
+## Data types
+
+ - sample
+ - sound
+ - function {}
+ - real
+ - integer
+ - argument ()
+ - group
+ - boolean
+ - array []
+ - buffer
+
+## Statements
+ - if
+ - for
+ - break
+ - return
+
+## Operators
+ - Arithmetical `+ - * / `
+ - Assignation `=`
+ - Boolean `== < <= > >= !=`
