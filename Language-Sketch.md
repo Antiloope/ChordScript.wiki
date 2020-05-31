@@ -3,8 +3,8 @@
 ## Sounds definition
 * ### Sample (wav)
 ```
-sound a = sample(bass)
-sound b = sample('myGuitarSample.wav')
+sound a = sample(bass);
+sound b = sample("myGuitarSample.wav");
 ```
 
 * ### Pre-defined function
@@ -14,26 +14,26 @@ sound c = squared;
 
 * ### Function defined by user
 ```
-sound c = myFunction
+sound c = myFunction;
 ```
 
 ## Sound modifications
 
 * ### Envelope
 ```
-a.decay(ratio).sustain(ratio)
+a.decay(ratio).sustain(ratio);
 ```
 * ### Filters
 ```
-b.lowpassfiler(order,fc)
+b.lowpassfiler(order,fc);
 ```
 * ### Effects
 ```
-b.reverb(hall)
+b.reverb(hall);
 ```
 * ### Apply your own effects!
 ```
-b.effect((argv)myEffect)
+b.effect((argv)myEffect);
 ```
 
 ## Notes nomenclature
@@ -60,65 +60,68 @@ b.effect((argv)myEffect)
 * ### A sound could play a loop
 ```
 a.loop(
-    {<S>,4},
-    {<>,4},
-    {<S>,4},
-    {<>,4}
-)
+    ([S],4),
+    ([],4),
+    ([S],4),
+    ([],4)
+);
 ```
 
 * ### Or a sequence of notes only once
 ```
 a.play(
-    {<A3,C3,E3,G3>,6},
-    {<S>,2},
-    {<D3>,4}
-)
+    ([A3,C3,E3,G3],6),
+    ([S],2),
+    ([D3],4)
+);
+```
+
+* ### Stopping music
+```
+a.stop(); # This functionality has sense in live coding
 ```
 
 ## Grouping of sounds
 Grouping is useful for setting parameters for several sounds at once
 ```
-group myGroup = [a,b,snare,kick]
+group myGroup = [a,b,snare,kick];
 
-myGroup.bpm(110)
-myGroup.reverb(hall)
+myGroup.bpm(110);
+myGroup.reverb(hall);
 
 ```
 
 ### Single sections could be grouped in a `part` to use it later
 ```
 part verse = [
-    {<A3,C3,E2>,Q},
-    {<G3,D3,B3>,Q},
-    {<C3,E3,G3>,Q},
-    {<C3,E3,G3>,E+TS}, #This is the way to make a ligature of notes
-    {<S>,S+TS} # The same way for silences
-]
+    ([A3,C3,E2],Q),
+    ([G3,D3,B3],Q),
+    ([C3,E3,G3],Q),
+    ([C3,E3,G3],E+TS), #This is the way to make a ligature of notes
+    ([S],S+TS) # The same way for silences
+];
 
 part chorus = [
-  {<F#3,B3,D#2>,4}.envelope({0.0,0.0},{0.2,1.0},{0.5,0.8},{0.7,0.4},{1.0,0.4}),
-  {<G3,D3,B3>,4}.envelope(function), #Same as applying an LFO
-  {<C3,E3,G3>,4}.attack(0.3).release(1.0),
-  {<C3,E3,G3>,4}
-]
+  ([F#3,B3,D#2],4).envelope([0.0,0.0],[0.2,1.0],[0.5,0.8],[0.7,0.4],[1.0,0.4]),
+  ([G3,D3,B3],4).envelope(function), #Same as applying an LFO
+  ([C3,E3,G3],4).attack(0.3).release(1.0),
+  ([C3,E3,G3],4)
+];
 ```
 ### Then, parts could be combined and/or played
 ```
-part mySong = [verse * 2, chorus, verse]
-a.play(song)
+part mySong = [verse * 2, chorus, verse];
+a.play(song);
 ```
 ## Data types
 
  - sample
  - sound
- - function {}
  - real
  - integer
  - argument ()
  - group
  - boolean
- - array []
  - buffer
 
 ## Statements
