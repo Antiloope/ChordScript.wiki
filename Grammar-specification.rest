@@ -1,8 +1,7 @@
 DATA_TYPE:
   'sample' |
   'sound' |
-  'real' |
-  'integer' |
+  'numeric' |
   'argument' |
   'group' |
   'boolean' |
@@ -24,9 +23,7 @@ NUMBER:
 
 BOOLEAN_VALUE:
   'true' |
-  'false' |
-  '1' |
-  '0'
+  'false'
   ;
 
 BOOLEAN_OPERATOR:
@@ -35,12 +32,15 @@ BOOLEAN_OPERATOR:
   '<=' |
   '>=' |
   '>' |
-  '!='
+  '!=' |
+  '&' |
+  '|' 
   ;
 
 BOOLEAN_OPERATION:
   BOOLEAN_VALUE |
   '(' VALUE BOOLEAN_OPERATOR VALUE ')' |
+  VALUE BOOLEAN_OPERATOR VALUE |
   NAME |
   EXECUTION
   ;
@@ -97,9 +97,7 @@ ASSIGNATION:
 
 ARGUMENT:
   DATA_TYPE NAME |
-  DATA_TYPE NAME '(' ARGUMENT ')' |
-  DATA_TYPE NAME ',' ARGUMENT |
-  DATA_TYPE NAME '(' ARGUMENT ')' ',' ARGUMENT
+  DATA_TYPE NAME ',' ARGUMENT
   ;
 
 DEFINITION:
