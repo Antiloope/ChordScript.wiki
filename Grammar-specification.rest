@@ -6,6 +6,7 @@ DATA_TYPE:
   'group' |
   'boolean' |
   'buffer' |
+  'function' |
   'string'
   ;
 
@@ -106,8 +107,7 @@ DEFINITION:
   ;
 
 FOR_LOOP:
-  'for' '(' NAME '=' VALUE ';' BOOLEAN_OPERATION ';' MATH_OPERATION ')' '{' PROGRAM '}' |
-  'for' '(' NAME 'in' VALUE ')' '{' PROGRAM '}'
+  'for' '(' NAME '=' VALUE ';' BOOLEAN_OPERATION ';' MATH_OPERATION ')' '{' PROGRAM '}'
   ;
 
 IF:
