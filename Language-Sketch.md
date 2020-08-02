@@ -61,9 +61,9 @@ b.effect((argv)myEffect);
 ```
 a.loop(
     ([S],4),
-    ([],4),
+    ([C],4),
     ([S],4),
-    ([],4)
+    ([C],4)
 );
 ```
 
@@ -116,16 +116,18 @@ a.play(song);
 ## Data types
 
  - sample
+ - string
  - sound
  - real
- - integer
+ - number
  - argument ()
  - group
+ - function
  - boolean
  - buffer
 
 ## Statements
- - if
+ - if (else)
  - for
  - break
  - return
@@ -133,4 +135,4 @@ a.play(song);
 ## Operators
  - Arithmetical `+ - * / `
  - Assignation `=`
- - Boolean `== < <= > >= !=`
+ - Boolean `== < <= > >= != | & `
