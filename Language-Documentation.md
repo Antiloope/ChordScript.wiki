@@ -13,13 +13,33 @@
 
   - [Basic types](#basic-types)
 
-  - [Playables](./#playables)
+  - [Playables](#playables)
 
-  - [Examples](#examples)
+  - [Examples](#types-examples)
 
-4. [Flow control and functions](#flow-control-and-functions)
+4. [Flow control](#flow-control)
 
-5. [Synthesis](./#synthesis)
+  - [FOR statement](#for-statement)
+
+    - [Examples](#for-examples)
+
+  - [IF statement](#if-statement)
+
+    - [Examples](#if-examples)
+
+5. [Functions](#functions)
+
+  - [Definition](#definition)
+
+  - [Examples](#function-examples)
+
+6. [Synthesis](#synthesis)
+
+  - [Concepts](#concepts)
+
+  - [Operations](#operations)
+
+  - [Examples](#synthesis-examples)
 
 ## <a name="intro">Intro</a>
 
@@ -37,28 +57,28 @@ Intro
 
 ### Playables
 
-### Examples
+### <a id="types-examples">Examples</a>
 
 ## Flow control
 
 ### FOR statement
 
-#### Examples
+#### <a id="for-examples">Examples</a>
 
 ### IF statement
 
-#### Examples
+#### <a id="if-examples">Examples</a>
 
 ## Functions
 
 ### Definition
 
-### Examples
+### <a id="functions-examples">Examples</a>
 
-## <a id="synthesis">Synthesis</a>
+## Synthesis
 
 ### Concepts
 
 ### Operations
 
-### Examples
+### <a id="synthesis-examples">Examples</a>
