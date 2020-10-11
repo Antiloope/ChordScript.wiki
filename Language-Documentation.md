@@ -1,15 +1,21 @@
 # Welcome to ChordScript language documentation
+
+## <a name="intro">Intro</a>
+
+This documentation is a detailed description of the main syntax and characteristics of the language with examples on each section. It's designed for developers and it can be a bit tedious. If you are new with ChordScript, you should start with the [tutorial]() and go back here if you have a specific query.
+
+
 ## Index
 
-1. [Intro](#intro)
+1. **[Intro](#intro)**
 
-2. [Language basics](#language-basics)
+2. **[Language basics](#language-basics)**
 
   - [What CS do?](#what-cs-do?)
 
   - [Demo examples](#demo-examples)
 
-3. [Data types and methods](#data-types-and-methods)
+3. **[Data types and methods](#data-types-and-methods)**
 
   - [Basic types](#basic-types)
 
@@ -17,7 +23,7 @@
 
   - [Examples](#types-examples)
 
-4. [Flow control](#flow-control)
+4. **[Flow control](#flow-control)**
 
   - [FOR statement](#for-statement)
 
@@ -27,13 +33,13 @@
 
     - [Examples](#if-examples)
 
-5. [Functions](#functions)
+5. **[Functions](#functions)**
 
   - [Definition](#definition)
 
   - [Examples](#function-examples)
 
-6. [Synthesis](#synthesis)
+6. **[Synthesis](#synthesis)**
 
   - [Concepts](#concepts)
 
@@ -41,13 +47,13 @@
 
   - [Examples](#synthesis-examples)
 
-## <a name="intro">Intro</a>
-
-Intro
-
 ## Language basics
 
 ### What CS do?
+
+*ChordScript* is a [dynamic](https://en.wikipedia.org/wiki/Dynamic_programming_language), [strongly typed](https://en.wikipedia.org/wiki/Strong_and_weak_typing) and  [interpreted language](https://en.wikipedia.org/wiki/Interpreted_language#:~:text=An%20interpreted%20language%20is%20a,program%20into%20machine%2Dlanguage%20instructions.), that executes code to generate sounds. In order to execute sounds on different operative systems, it needs to "connect" with different sound systems and drivers.
+
+To simplify this communication, *ChordScript* uses [Jack Audio Connection Kit](https://jackaudio.org/). It works as a server mounted over current OS sound diver, and *ChordScript* connects to it as a client. For this reason, when you install CS you also install Jack. This architecture, does not only makes *ChordScript* able to run on different OS, but also offers the possibility to work with [low latency](https://en.wikipedia.org/wiki/Latency_(audio)) audio generation.
 
 ### Demo examples
 
