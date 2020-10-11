@@ -55,6 +55,10 @@ This documentation is a detailed description of the main syntax and characterist
 
 To simplify this communication, *ChordScript* uses [Jack Audio Connection Kit](https://jackaudio.org/). It works as a server mounted over current OS sound diver, and *ChordScript* connects to it as a client. For this reason, when you install CS you also install Jack. This architecture, does not only makes *ChordScript* able to run on different OS, but also offers the possibility to work with [low latency](https://en.wikipedia.org/wiki/Latency_(audio)) audio generation.
 
+So, CS allows you to trigger pre-recorded samples, synthesize sounds using basic functions and apply some effects on this sounds, using programming as interface.
+
+For this reasons, *ChordScript* can be a good alternative for [live coding](https://en.wikipedia.org/wiki/Live_coding), [creative coding](https://en.wikipedia.org/wiki/Creative_coding), [algorithmic composition](https://en.wikipedia.org/wiki/Algorithmic_composition) or for any musician/programmer who wants to use programming as a powerful instrument for composition, giving also the possibility to record and store it as a .wav file.
+
 ### Demo examples
 
 ## Data types and methods
