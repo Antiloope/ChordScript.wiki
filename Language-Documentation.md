@@ -11,41 +11,41 @@ This documentation is a detailed description of the main syntax and characterist
 
 2. **[Language basics](#language-basics)**
 
-  - [What CS do?](#what-cs-do?)
+    - [What CS do?](#what-cs-do?)
 
-  - [Demo examples](#demo-examples)
+    - [Demo examples](#demo-examples)
 
 3. **[Data types and methods](#data-types-and-methods)**
 
-  - [Basic types](#basic-types)
+    - [Basic types](#basic-types)
 
-  - [Playables](#playables)
+    - [Playables](#playables)
 
-  - [Examples](#types-examples)
+    - [Examples](#types-examples)
 
 4. **[Flow control](#flow-control)**
 
-  - [FOR statement](#for-statement)
+    - [FOR statement](#for-statement)
 
-    - [Examples](#for-examples)
+        - [Examples](#for-examples)
 
-  - [IF statement](#if-statement)
+    - [IF statement](#if-statement)
 
-    - [Examples](#if-examples)
+        - [Examples](#if-examples)
 
 5. **[Functions](#functions)**
 
-  - [Definition](#definition)
+    - [Definition](#definition)
 
-  - [Examples](#function-examples)
+    - [Examples](#function-examples)
 
 6. **[Synthesis](#synthesis)**
 
-  - [Concepts](#concepts)
+    - [Concepts](#concepts)
 
-  - [Operations](#operations)
+    - [Operations](#operations)
 
-  - [Examples](#synthesis-examples)
+    - [Examples](#synthesis-examples)
 
 ## Language basics
 
@@ -60,6 +60,8 @@ So, CS allows you to trigger pre-recorded samples, synthesize sounds using basic
 For this reasons, *ChordScript* can be a good alternative for [live coding](https://en.wikipedia.org/wiki/Live_coding), [creative coding](https://en.wikipedia.org/wiki/Creative_coding), [algorithmic composition](https://en.wikipedia.org/wiki/Algorithmic_composition) or for any musician/programmer who wants to use programming as a powerful instrument for composition, giving also the possibility to record and store it as a .wav file.
 
 ### Demo examples
+
+There are some code examples that you can copy and paste in your ChordScript IDE and then modify or play to understand or take as a base for your compositions. If you want to install the IDE go to the [ChordScript Page](https://antiloope.github.io/ChordScriptPage/)
 
 ## Data types and methods
 
