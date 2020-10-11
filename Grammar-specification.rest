@@ -1,131 +1,130 @@
-DATA_TYPE:
-  'sample' |
-  'sound' |
-  'numeric' |
-  'argument' |
-  'group' |
-  'boolean' |
-  'buffer' |
-  'function' |
-  'string'
-  ;
-
-EOE:
-  ';'
-  ;
-
-NAME:
-  '([a-z]|[A-Z]|_)([a-z]|[A-Z]|_|[0-9])*'
-  ;
-
-NUMBER:
-  '([0-9])*(\.([0-9])+)?'
-  ;
-
-BOOLEAN_VALUE:
-  'true' |
-  'false'
-  ;
-
-BOOLEAN_OPERATOR:
-  '==' |
-  '<' |
-  '<=' |
-  '>=' |
-  '>' |
-  '!=' |
-  '&' |
-  '|' 
-  ;
-
-BOOLEAN_OPERATION:
-  BOOLEAN_VALUE |
-  '(' VALUE BOOLEAN_OPERATOR VALUE ')' |
-  VALUE BOOLEAN_OPERATOR VALUE |
-  NAME |
-  EXECUTION
-  ;
-
-MATH_OPERATOR:
-  '+' |
-  '-' |
-  '/' |
-  '*'
-  ;
-
-MATH_OPERATION:
-  NUMBER |
-  NAME |
-  EXECUTION |
-  MATH_OPERATION MATH_OPERATOR MATH_OPERATION |
-  '(' MATH_OPERATION MATH_OPERATOR MATH_OPERATION ')'
-  ;
-
-ARRAY:
-  VALUE |
-  VALUE ',' ARRAY
-  ;
-
-EXECUTION:
-  NAME '(' ARRAY ')' |
-  NAME '.' EXECUTION
-  ;
-
-ARRAY:
-  VALUE |
-  VALUE ',' ARRAY
-  ;
-
-STRING:
-  '"' * '"'
-  ;
-
-VALUE:
-  NAME |
-  STRING |
-  EXECUTION |
-  'null' |
-  BOOLEAN_OPERATION |
-  MATH_OPERATION |
-  '(' ARRAY ')' |
-  '[' ARRAY ']'
-  ;
-
-ASSIGNATION:
-  DATA_TYPE NAME '=' VALUE |
-  NAME '=' VALUE
-  ;
-
-ARGUMENT:
-  DATA_TYPE NAME |
-  DATA_TYPE NAME ',' ARGUMENT
-  ;
-
-DEFINITION:
-  DATA_TYPE NAME EOE |
-  DATA_TYPE NAME '(' ARGUMENT ')' '{' PROGRAM 'return' VALUE '}'
-  ;
-
-FOR_LOOP:
-  'for' '(' NAME '=' VALUE ';' BOOLEAN_OPERATION ';' MATH_OPERATION ')' '{' PROGRAM '}'
-  ;
-
-IF:
-  'if' '(' BOOLEAN_OPERATION ')' '{' PROGRAM '}' |
-  'if' '(' BOOLEAN_OPERATION ')' '{' PROGRAM '}' 'else' '{' PROGRAM '}'
-  ;
+PROGRAM:
+  | INSTRUCTION
+  | INSTRUCTION PROGRAM
 
 INSTRUCTION:
-  EOE |
-  ASSIGNATION EOE |
-  EXECUTION EOE |
-  DEFINITION |
-  FOR_LOOP |
-  IF |
-  'break' EOE
-  ;
+  | EOE
+  | ASSIGNATION EOE
+  | EXECUTION EOE
+  | DEFINITION
+  | FOR_STATEMENT
+  | IF_STATEMENT
 
-PROGRAM:
-  INSTRUCTION |
-  INSTRUCTION PROGRAM
-  ;
+EOE: ';'
+
+ASSIGNATION:
+  | DATA_TYPE NAME '=' VALUE
+  | NAME '=' VALUE
+
+EXECUTION:
+  | NAME '(' ARRAY ')'
+  | NAME '.' NAME '(' ARRAY ')'
+
+DEFINITION:
+  | DATA_TYPE NAME EOE
+  | DATA_TYPE NAME '(' ARGUMENT_DEFINITION ')' '{' FUNCTION '}'
+
+FOR_STATEMENT: 'for' '(' ASSIGNATION EOE BOOLEAN_OPERATION EOE ASSIGNATION ')' '{' SCOPE '}'
+
+IF_STATEMENT:
+  | 'if' '(' BOOLEAN_OPERATION ')' '{' SCOPE '}'
+  | 'if' '(' BOOLEAN_OPERATION ')' '{' SCOPE '}' 'else' '{' SCOPE '}'
+
+BREAK: 'break'
+
+DATA_TYPE:
+  | 'sample'
+  | 'sound'
+  | 'number'
+  | 'argument'
+  | 'group'
+  | 'boolean'
+  | 'string'
+
+NAME: '([a-z]|[A-Z]|_)([a-z]|[A-Z]|_|[0-9])*'
+
+VALUE:
+  | STRING
+  | NAME
+  | 'null'
+  | EXECUTION
+  | '[' ARRAY ']'
+  | '(' ARRAY ')'
+  | BOOLEAN_OPERATION
+  | MATH_OPERATION
+
+ARRAY:
+  | VALUE
+  | VALUE ',' ARRAY
+
+ARGUMENT_DEFINITION:
+  | DATA_TYPE NAME
+  | DATA_TYPE NAME ',' ARGUMENT_DEFINITION
+
+FUNCTION:
+  | FUNCTION_INSTRUCTION
+  | FUNCTION_INSTRUCTION FUNCTION
+
+FUNCTION_INSTRUCTION:
+  | EOE
+  | ASSIGNATION EOE
+  | EXECUTION EOE
+  | DEFINITION
+  | FOR_STATEMENT
+  | IF_STATEMENT
+  | RETURN EOE
+
+BOOLEAN_OPERATION:
+  | BOOLEAN_VALUE
+  | NAME
+  | EXECUTION
+  | VALUE BOOLEAN_OPERATOR VALUE
+  | '(' VALUE BOOLEAN_OPERATOR VALUE ')'
+
+BOOLEAN_VALUE:
+  | 'true'
+  | 'false'
+  | NUMBER
+
+BOOLEAN_OPERATOR:
+  | '=='
+  | '<'
+  | '>'
+  | '<='
+  | '>='
+  | '!='
+  | '&'
+  | '|'
+
+SCOPE:
+  | SCOPE_INSTRUCTION
+  | SCOPE_INSTRUCTION SCOPE
+
+SCOPE_INSTRUCTION:
+  | EOE
+  | ASSIGNATION EOE
+  | EXECUTION EOE
+  | DEFINITION
+  | FOR_STATEMENT
+  | IF_STATEMENT
+  | RETURN EOE
+  | BREAK EOE
+
+STRING: '"' * '"'
+
+MATH_OPERATION:
+  | NUMBER
+  | NAME
+  | EXECUTION
+  | MATH_OPERATION MATH_OPERATOR MATH_OPERATION
+  | '(' MATH_OPERATION MATH_OPERATOR MATH_OPERATION ')'
+
+MATH_OPERATOR:
+  | '+'
+  | '-'
+  | '/'
+  | '*'
+
+RETURN: 'return' VALUE
+
+NUMBER: '([0-9])*(\.([0-9])+)?'
