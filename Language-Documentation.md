@@ -89,13 +89,13 @@ This demo, shows a lot of capabilities of the language. In order to read simpler
 
 **Base with simple chords**
 
-```
+```python
 ** Insert example here **
 ```
 
 **Synthesize using loops**
 
-```
+```python
 ** Insert example here **
 ```
 
@@ -126,8 +126,271 @@ In the code, numbers are simply any kind of number, with or without decimal part
 Some examples of numbers could be `number myNumber = 1;` or `number mySecondNumber = 4.53;`
 
 Only a dot can be used to separate decimal part, comma it's not allowed.
+Valid operations with numbers are addition `+`, subtraction `-`, multiplication `*` and division `/`
+
+#### boolean
+
+Boolean values can be expressed as `true` or `false`.
+
+It can also be expressed as numbers. A false value is 0 and any other number is considered true.
+
+Valid boolean operations are:
+  - `==` compare if two values are equal and return a boolean as a result of the comparison.
+  - `<` compare if the right values is bigger than the left value.
+  - `>` compare if the left values is bigger than the right value.
+  - `>=` compare if the left values is bigger or equal the right value.
+  - `<=` compare if the left values is smaller or equal the right value.
+  - `!=` compare if both values are different.
+  - `&` Works as the AND boolean operation. If both values are true, so the returned value is true. Otherwise return false.
+  - `|` Works as the OR boolean operation. If both values are false, return false, otherwise return true.
+  - `!` this operator placed before a boolean value, works as the NOT boolean operation.
+
+#### string
+
+Strings are text placed between double quotes `"I am a string!"`. This is the way to introduce text inside ChordScript. All text between quotes aren't interpreted as code. So, can be used for naming an object or to specify the name of a file in the computer.
+
+Some functions takes a string as an argument, for example: `sample mySample = SAMPLE("path/to/my/file.wav");`
+
+Strings can be concatenated using the operator `+`
+
+#### argument
+
+Argument is an interesting data type, that can hold values to be passed later to a function. An example could be the better explanation:
+
+```python
+...
+
+number a = 10;
+
+argument myArgument = (a,1);
+
+a = 13;
+
+myFunction(myArgument); # Here myFunction is called with the argument (10,1)
+
+...
+```
+
+So, this allows you to set argument values before calling the function.
 
 ### Playables
+
+#### sound
+
+This data types allows you to synthesize sounds. This type has the following methods and operations:
+
+##### *play*
+  - `play( [freqs] , duration )`
+
+  As its name says, this method play the sound during a time in seconds specified in the argument `duration`. This value must be a `number`. If you call this method without a duration, the sounds play forever (until you stop it).
+
+  `freqs` is an array of frequencies of type `number` between brackets and separated by commas. All this frequencies are played passed to the sound at the same time, so this is the way to play chords for example.
+
+  ```python
+  # This line creates a sound using the pre defined sound called S_SIN.
+  # See synthesis section for more information about sounds.
+  sound mySound = S_SIN;
+
+  # Play a chord of A minor during one second
+  mySound.play( [A4, C5, E5], 1 );
+
+  # This sound is executed at the same time and holds a tone forever.
+  mySound.play( [A2] );
+  ```
+
+  - `play( (arguments) )`
+
+  This is another way to call the play method. It consist of arguments similar to the previous play definition passed as the same time to play one after the other. This is the way to play a song for example.
+
+  ```python
+  # Define a sound
+  sound mySound = S_SIN;
+
+  # Call the method to play 3 chords one after the other.
+  # The total duration of this play is 4 seconds.
+  mySound.play(
+      ( [A4, C5, E5], 1 ),
+      ( [F4, A4, C5], 1 ),
+      ( [G4, C5, E5], 2 )
+  );
+  ```
+
+    **Important**: you can't call this method as the second way and giving no duration on any argument. It throws a syntax error.
+
+##### *stop*
+  - `stop()`
+
+  This method doesn't receive any argument. It just stops all generated sounds that are playing of a particular `sound`.
+
+  ```python
+  # Create a new sound using the base sound S_SQUARE
+  sound mySound = S_SQUARE;
+
+  # Play a 440 A during some time
+  mySound.play( [440] );
+
+  # And some seconds later...
+  # Stop the sound
+  mySound.stop();
+  ```
+
+    **Note**: if you copy and paste this code and run, you won't hear anything because you are playing and stopping the sound immediately after that.
+    This method is useful when live coding, and you want to stop some sounds that are currently playing.
+
+##### *loop*
+  - `loop( [freqs] , duration ), loop( (arguments) ) `
+
+  This method is similar to `play` but with the difference that when all arguments are played, starts again infinitely.
+
+  ```python
+  # Define a sound
+  sound mySound = S_SIN;
+
+  # Call the method to loop this 3 chords.
+  mySound.loop(
+      ( [A4, C5, E5], 1 ),
+      ( [F4, A4, C5], 1 ),
+      ( [G4, C5, E5], 2 )
+  );
+  ```
+
+  This 3 chords will play in a loop indefinitely until you stop the sound.
+
+##### *setPanning*
+  - `setPanning( number )`
+
+  This method receives a number between 0 and 1 representing the panning of the sound. 1 is the stereo right channel and 0 the left one. So, 0.5 is the default centered sound.
+
+  This method returns a new sound with the same characteristics of the current one but with the new panning. To understand how to use it, go to [Synthesis section](#synthesis)
+
+  ```python
+  # Define a sound completely panned to the right channel
+  sound mySound = S_SIN.setPanning(1);
+
+  # Play this chords in the right channel
+  mySound.play( [A4, C5, E5], 1 );
+  ```
+
+  - `setPanning( sound )`
+
+  Additionally you can call this method but giving another sound as parameter. This generates a panning effect based on the sound passed as argument.
+
+  This method returns a new sound with the same characteristics of the current one but with the new panning. To understand how to use it, go to [Synthesis](#synthesis) section.
+
+  ```python
+  # Define a simple sound
+  sound mySound = S_SIN;
+
+  # Define a sound with panning controlled by the other sound
+  sound myPannedSound = S_SIN.setPanning(mySound);
+
+  # Play this bass with a fast panning change between channels during 1 second
+  mySound.play( [100], 1 );
+  ```
+
+##### *constantFreq*
+
+  - `constantFreq( number )`
+
+  This method receives a constant frequency number as parameter and returns a new sound with the same characteristics of the current sound, but with a constant frequency. This means that no matter the frequencies you sent when you call play or loop method, it always play the same note.
+
+  This is useful for synthesis. See [Synthesis](#synthesis) section for more interesting examples.
+
+  ```python
+  # Define a sound with a constant frequency
+  sound mySound = S_SIN.constantFreq( A4 );
+
+  # Play A4 during 1 second (instead of E3)
+  mySound.play( [E3], 2 );
+  ```
+
+  Additionally you can call this method as an anonymous method with the following syntax:
+
+  ```python
+  # Define a sound with a constant frequency
+  sound mySound = S_SIN( A4 );
+
+  # Play A4 during 1 second (instead of E3)
+  mySound.play( [E3], 2 );
+  ```
+
+##### *freqFactor*
+  - `freqFactor( number )`
+
+  This method set a factor number multiplying the frequency of the sound.
+  Receives a number representing this factor, and returns a new sound with this factor set. To see more examples, see [Synthesis](#synthesis) section
+
+  It can be used to octave a sound for example.
+
+  ```python
+  # Define a sound with a frequency factor set
+  sound mySound = S_SIN.freqFactor( 2 );
+
+  # Play E4 instead of E3 during 2 seconds
+  mySound.play( [E3], 2 );
+  ```
+
+##### *freqModulation*
+  - `freqModulation( sound )`
+
+  This method modulates a copy of the current sound with the sound passed as argument using [frequency modulation](https://en.wikipedia.org/wiki/Frequency_modulation) and return this copy. To see more examples, see [Synthesis](#synthesis) section
+
+  It works as a [LFO](https://en.wikipedia.org/wiki/Low-frequency_oscillation) controlling the frequency of the original sound.
+
+  ```python
+  # Define a basic sound with a constant freq of 10Hz
+  sound myLFO = S_SIN( 10 );
+
+  # Creates a new sound modulated using myLFO
+  sound mySound = S_SIN.freqModulation(myLFO);
+
+  # Play a note during 2 seconds
+  mySound.play( [E3], 2 );
+  ```
+
+##### *ampFactor*
+  - `ampFactor( number )`
+
+  This method receives a `number` that multiply the amplitude and return a new sound with this value set. For example, a factor of 0.5 will reduce the volume of the sound to the half. To see more examples, see [Synthesis](#synthesis) section.
+
+  This is the best way to set the volume of a sound.
+
+  Additionally you can call this method using the operator `*`:
+
+  ```python
+  # Define a sound that will be played 0.3 times low.
+  sound mySound = S_SIN.ampFactor( 0.3 );
+
+  # This line generates the same result.
+  mySound = S_SIN * 0.3;
+
+  # Play a note during 2 seconds
+  mySound.play( [E3], 2 );
+  ```
+
+  - `ampFactor( sound )`
+
+  This method can be called giving a sound as a parameter and return a new sound modulated using [amplitude modulation](https://en.wikipedia.org/wiki/Amplitude_modulation). To see more examples, see [Synthesis](#synthesis) section.
+
+  It works as a [LFO](https://en.wikipedia.org/wiki/Low-frequency_oscillation) controlling the amplitude of the original sound.
+
+  Additionally you can call this method using the operator `*`:
+
+  ```python
+  # Define a sound with a small constant frequency (5 Hz)
+  sound myLFO = S_SIN(5);
+
+  # Use this LFO to modulate a "carrier" of a higher frequency
+  sound mySound = S_SIN.ampFactor(myLFO);
+
+  # This line generates the same result.
+  mySound = S_SIN * myLFO;
+
+  # Play a note during 2 seconds
+  mySound.play( [E3], 2 );
+  ```
+
+#### sample
 
 ### <a id="types-examples">Examples</a>
 
