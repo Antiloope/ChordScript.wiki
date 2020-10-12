@@ -1,8 +1,10 @@
-# Welcome to ChordScript language documentation
+languagelanguage# Welcome to ChordScript language documentation
 
 ## Intro
 
 This documentation is a detailed description of the main syntax and characteristics of the language with examples on each section. It's designed for developers and it can be a bit tedious. If you are new with ChordScript, you should start with the [tutorial]() and go back here if you have a specific query.
+
+**If you don understand the meaning of any symbol or name used in examples below, please go to the [annex](#pre-defined-variables) section where all language definitions are exposed.**
 
 
 ## Index
@@ -21,7 +23,37 @@ This documentation is a detailed description of the main syntax and characterist
 
     - [Basic types](#basic-types)
 
+        - [number](#number)
+
+        - [boolean](#boolean)
+
+        - [string](#string)
+
+        - [argument](#argument)
+
     - [Playables](#playables)
+
+        - [sound](#sound)
+
+          - [play](#sound-play)
+
+          - [stop](#sound-stop)
+
+          - [loop](#sound-loop)
+
+          - [setPanning](#sound-setpanning)
+
+          - [constantFreq](#sound-constantfreq)
+
+          - [freqFactor](#sound-freqfactor)
+
+          - [freqModulation](#sound-freqmodulation)
+
+          - [ampFactor](#sound-ampfactor)
+
+          - [addition](#sound-addition)
+
+        - [sample](#sample)
 
     - [Examples](#types-examples)
 
@@ -179,12 +211,12 @@ So, this allows you to set argument values before calling the function.
 
 This data types allows you to synthesize sounds. This type has the following methods and operations:
 
-##### *play*
-  - `play( [freqs] , duration )`
+##### <a id="sound-play">*play*</a>
+  - `play( [array] , number = 0)`
 
-  As its name says, this method play the sound during a time in seconds specified in the argument `duration`. This value must be a `number`. If you call this method without a duration, the sounds play forever (until you stop it).
+  As its name says, this method play the sound during a time in seconds specified in the second number parameter. If you call this method without a duration, the sounds play forever (until you stop it).
 
-  `freqs` is an array of frequencies of type `number` between brackets and separated by commas. All this frequencies are played passed to the sound at the same time, so this is the way to play chords for example.
+  The first parameter is an array of frequencies of type `number` between brackets and separated by commas. All this frequencies are passed to the sound at the same time, so this is the way to play chords for example.
 
   ```python
   # This line creates a sound using the pre defined sound called S_SIN.
@@ -217,7 +249,7 @@ This data types allows you to synthesize sounds. This type has the following met
 
     **Important**: you can't call this method as the second way and giving no duration on any argument. It throws a syntax error.
 
-##### *stop*
+##### <a id="sound-stop">*stop*</a>
   - `stop()`
 
   This method doesn't receive any argument. It just stops all generated sounds that are playing of a particular `sound`.
@@ -237,7 +269,7 @@ This data types allows you to synthesize sounds. This type has the following met
     **Note**: if you copy and paste this code and run, you won't hear anything because you are playing and stopping the sound immediately after that.
     This method is useful when live coding, and you want to stop some sounds that are currently playing.
 
-##### *loop*
+##### <a id="sound-loop">*loop*</a>
   - `loop( [freqs] , duration ), loop( (arguments) ) `
 
   This method is similar to `play` but with the difference that when all arguments are played, starts again infinitely.
@@ -256,7 +288,7 @@ This data types allows you to synthesize sounds. This type has the following met
 
   This 3 chords will play in a loop indefinitely until you stop the sound.
 
-##### *setPanning*
+##### <a id="sound-setpanning">*setPanning*</a>
   - `setPanning( number )`
 
   This method receives a number between 0 and 1 representing the panning of the sound. 1 is the stereo right channel and 0 the left one. So, 0.5 is the default centered sound.
@@ -288,7 +320,7 @@ This data types allows you to synthesize sounds. This type has the following met
   mySound.play( [100], 1 );
   ```
 
-##### *constantFreq*
+##### <a id="sound-constantfreq">*constantFreq*</a>
 
   - `constantFreq( number )`
 
@@ -314,7 +346,7 @@ This data types allows you to synthesize sounds. This type has the following met
   mySound.play( [E3], 2 );
   ```
 
-##### *freqFactor*
+##### <a id="sound-freqfactor">*freqFactor*</a>
   - `freqFactor( number )`
 
   This method set a factor number multiplying the frequency of the sound.
@@ -330,7 +362,7 @@ This data types allows you to synthesize sounds. This type has the following met
   mySound.play( [E3], 2 );
   ```
 
-##### *freqModulation*
+##### <a id="sound-freqmodulation">*freqModulation*</a>
   - `freqModulation( sound )`
 
   This method modulates a copy of the current sound with the sound passed as argument using [frequency modulation](https://en.wikipedia.org/wiki/Frequency_modulation) and return this copy. To see more examples, see [Synthesis](#synthesis) section
@@ -348,14 +380,14 @@ This data types allows you to synthesize sounds. This type has the following met
   mySound.play( [E3], 2 );
   ```
 
-##### *ampFactor*
+##### <a id="sound-ampfactor">*ampFactor*</a>
   - `ampFactor( number )`
 
   This method receives a `number` that multiply the amplitude and return a new sound with this value set. For example, a factor of 0.5 will reduce the volume of the sound to the half. To see more examples, see [Synthesis](#synthesis) section.
 
   This is the best way to set the volume of a sound.
 
-  Additionally you can call this method using the operator `*`:
+  Additionally you can call this method using the operator `*` or `/`:
 
   ```python
   # Define a sound that will be played 0.3 times low.
@@ -389,6 +421,9 @@ This data types allows you to synthesize sounds. This type has the following met
   # Play a note during 2 seconds
   mySound.play( [E3], 2 );
   ```
+
+##### <a id="sound-addition">addition</a>
+  The operator `+` is implemented to add sounds. It means to add point-by-point each sample. The resulting sound will be a new sound with higher total amplitude, so take care to multiply this sound with a reduced factor to avoid saturation.
 
 #### sample
 
