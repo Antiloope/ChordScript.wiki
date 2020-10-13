@@ -55,8 +55,6 @@ This documentation is a detailed description of the main syntax and characterist
 
         - [sample](#sample)
 
-    - [Examples](#types-examples)
-
 4. **[Flow control](#flow-control)**
 
     - [FOR statement](#for-statement)
@@ -270,7 +268,7 @@ This data types allows you to synthesize sounds. This type has the following met
     This method is useful when live coding, and you want to stop some sounds that are currently playing.
 
 ##### <a id="sound-loop">*loop*</a>
-  - `loop( [freqs] , duration ), loop( (arguments) ) `
+  - `loop( [array] , number ), loop( (arguments) ) `
 
   This method is similar to `play` but with the difference that when all arguments are played, starts again infinitely.
 
@@ -305,7 +303,7 @@ This data types allows you to synthesize sounds. This type has the following met
 
   - `setPanning( sound )`
 
-  Additionally you can call this method but giving another sound as parameter. This generates a panning effect based on the sound passed as argument.
+  Optionally you can call this method but giving another sound as parameter. This generates a panning effect based on the sound passed as argument.
 
   This method returns a new sound with the same characteristics of the current one but with the new panning. To understand how to use it, go to [Synthesis](#synthesis) section.
 
@@ -427,7 +425,129 @@ This data types allows you to synthesize sounds. This type has the following met
 
 #### sample
 
-### <a id="types-examples">Examples</a>
+Sample is a type to store a .wav file and allows you to play it modifying some parameters.
+
+To load a sample from a file in your computer, you must use the function `SAMPLE()`:
+
+```python
+# Define a sample variable
+sample mySample = SAMPLE("path/to/my/sample.wav");
+
+## In future versions there will be some samples pre loaded with the interpreter
+```
+
+This data type has the following methods and operators:
+
+##### <a id="sample-play">*play*</a>
+
+  - `play( number = 1 )`
+
+  This method play the sample once and takes one parameter. It is a time factor that multiplies the duration of the sample. By default this value is 1. For example if you call this method with a 0.5 the sample is played at double speed.
+
+  ```python
+  # Define a sample variable
+  sample mySample = SAMPLE("path/to/my/sample.wav");
+
+  # Play the sample once
+  mySample.play();
+
+  # Play the sample once at the same time but at half speed
+  mySample.play(2);
+  ```
+
+    **Note:** If time factor is 0, no sample is played
+
+  - `play( ( arguments ) )`
+
+  Optionally you can call this method with arguments separated by commas. Each argument can have 2 numeric parameters. The first one is the time factor explained in the previous paragraph and the second is a "virtual duration". It's the duration in seconds to wait before play the next argument. It seems a bit strange, but an example could help to understand:  
+
+  ```python
+  # Define a sample variable
+  sample mySample = SAMPLE("path/to/my/sample.wav");
+  # Lets suppose that this sample has a duration of 2 seconds
+
+  mySample.play(
+      (1),    # Play the sample with no alterations
+      (1, 1), # Play the sample normally but with a virtual duration of 1 second
+      (1, 3), # Play the sample again but it starts 1 second before the last one ends
+      (),     # Play the sample 1 second (2s + 1s = 3s) after the last ends.
+  );
+  ```
+
+##### <a id="sample-stop">*stop*</a>
+
+  - `stop()`
+
+  This method doesn't receive any argument. It just stops all playing versions of this sample variable.
+
+  ```python
+  # Create a new sample
+  sample mySample = SAMPLE("path/to/my/sample.wav");
+
+  # Play the samples
+  mySample.play();
+
+  # And some seconds later...
+  # Stop the sample
+  mySample.stop();
+  ```
+
+    **Note**: if you copy and paste this code and run, you won't hear anything because you are playing and stopping the sound immediately after that.
+    This method is useful when live coding, and you want to stop some sounds that are currently playing.
+
+##### <a id="sample-loop">*loop*</a>
+
+  - `loop( number ), loop( (arguments) ) `
+
+  This method is similar to `play` but with the difference that when all arguments are played, starts again infinitely.
+
+  ```python
+  # Create a new sample
+  sample mySample = SAMPLE("path/to/my/sample.wav");
+
+  mySample.loop(
+      (1),
+      (1, 3),
+      (),
+  );
+  ```
+
+  This 3 chords will play in a loop indefinitely until you stop the sound.
+
+##### <a id="sample-setpanning">*setPanning*</a>
+
+  - `setPanning( number )`
+
+  This method receives a number between 0 and 1 representing the panning of the sound. 1 is the stereo right channel and 0 the left one. So, 0.5 is the default centered sound.
+
+  This method modifies the current sample and return `null`
+
+  ```python
+  # Create a new sample
+  sample mySample = SAMPLE("path/to/my/sample.wav");
+
+  mySample.setPanning(1);
+
+  # Play the sample in the right channel
+  mySample.play();
+  ```
+
+  - `setPanning( sound )`
+
+  Optionally you can call this method but giving a sound as parameter. This generates a panning effect based on the sound passed as argument.
+
+  ```python
+  # Define a simple sound
+  sound mySound = S_SIN(100);
+
+  # Define a sample with panning controlled by the other sound
+  sample myPannedSample = SAMPLE("path/to/my/sample.wav");
+
+  myPannedSample.setPanning(mySound);
+
+  # Play this sample with a fast panning change between channels during 1 second
+  myPannedSample.play();
+  ```
 
 ## Flow control
 
