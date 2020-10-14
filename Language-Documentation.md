@@ -145,6 +145,8 @@ There are a list with all data types in *ChordScript*:
 
 Some of this data types has defined methods that are listed and explained on each particular section.
 
+---
+
 ### Basic types
 
 Basic types are data types that are useful for programming but has not a particular usage for playing music. These are used as control variables in for loops, as flags in flow control or in general to simplify the algorithmic programming.
@@ -200,6 +202,8 @@ myFunction(myArgument); # Here myFunction is called with the argument (10,1)
 ```
 
 So, this allows you to set argument values before calling the function.
+
+---
 
 ### Playables
 
@@ -421,6 +425,8 @@ This data types allows you to synthesize sounds. This type has the following met
 ##### <a id="sound-addition">addition</a>
   The operator `+` is implemented to add sounds. It means to add point-by-point each sample. The resulting sound will be a new sound with higher total amplitude, so take care to multiply this sound with a reduced factor to avoid saturation.
 
+---
+
 #### sample
 
 Sample is a type to store a .wav file and allows you to play it modifying some parameters.
@@ -554,6 +560,8 @@ Flow control are statements to control the execution of the code. In ChordScript
  - `if`
  - `for`
 
+---
+
 ### IF statement
 
 If statement is the most basic control flow. It checks the boolean comparison and if the result is `true`, code between braces are executed. Otherwise, code between braces are ignored.
@@ -590,6 +598,8 @@ else {
 ```
 
 Between braces, a new scope is created. It means that all variables created inside it, are only valid between braces.
+
+---
 
 ### FOR statement
 
