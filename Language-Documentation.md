@@ -55,29 +55,27 @@ This documentation is a detailed description of the main syntax and characterist
 
         - [sample](#sample)
 
+          - [play](#sample-play)
+
+          - [stop](#sample-stop)
+
+          - [loop](#sample-loop)
+
+          - [setPanning](#sample-setpanning)
+
 4. **[Flow control](#flow-control)**
-
-    - [FOR statement](#for-statement)
-
-        - [Examples](#for-examples)
 
     - [IF statement](#if-statement)
 
-        - [Examples](#if-examples)
+    - [FOR statement](#for-statement)
 
 5. **[Functions](#functions)**
-
-    - [Definition](#definition)
-
-    - [Examples](#function-examples)
 
 6. **[Synthesis](#synthesis)**
 
     - [Concepts](#concepts)
 
     - [Operations](#operations)
-
-    - [Examples](#synthesis-examples)
 
 7. **[Annex: Pre-defined variables](#pre-defined-variables)**
 
@@ -245,7 +243,7 @@ This data types allows you to synthesize sounds. This type has the following met
   );
   ```
 
-    **Important**: you can't call this method as the second way and giving no duration on any argument. It throws a syntax error.
+  **Important**: you can't call this method as the second way and giving no duration on any argument. It throws a syntax error.
 
 ##### <a id="sound-stop">*stop*</a>
   - `stop()`
@@ -264,8 +262,8 @@ This data types allows you to synthesize sounds. This type has the following met
   mySound.stop();
   ```
 
-    **Note**: if you copy and paste this code and run, you won't hear anything because you are playing and stopping the sound immediately after that.
-    This method is useful when live coding, and you want to stop some sounds that are currently playing.
+  **Note**: if you copy and paste this code and run, you won't hear anything because you are playing and stopping the sound immediately after that.
+  This method is useful when live coding, and you want to stop some sounds that are currently playing.
 
 ##### <a id="sound-loop">*loop*</a>
   - `loop( [array] , number ), loop( (arguments) ) `
@@ -455,7 +453,7 @@ This data type has the following methods and operators:
   mySample.play(2);
   ```
 
-    **Note:** If time factor is 0, no sample is played
+  **Note:** If time factor is 0, no sample is played
 
   - `play( ( arguments ) )`
 
@@ -492,8 +490,8 @@ This data type has the following methods and operators:
   mySample.stop();
   ```
 
-    **Note**: if you copy and paste this code and run, you won't hear anything because you are playing and stopping the sound immediately after that.
-    This method is useful when live coding, and you want to stop some sounds that are currently playing.
+  **Note**: if you copy and paste this code and run, you won't hear anything because you are playing and stopping the sound immediately after that.
+  This method is useful when live coding, and you want to stop some sounds that are currently playing.
 
 ##### <a id="sample-loop">*loop*</a>
 
@@ -551,26 +549,135 @@ This data type has the following methods and operators:
 
 ## Flow control
 
-### FOR statement
+Flow control are statements to control the execution of the code. In ChordScript, there are two statements:
 
-#### <a id="for-examples">Examples</a>
+ - `if`
+ - `for`
 
 ### IF statement
 
-#### <a id="if-examples">Examples</a>
+If statement is the most basic control flow. It checks the boolean comparison and if the result is `true`, code between braces are executed. Otherwise, code between braces are ignored.
+
+`if( boolean comparison ) { code }`
+
+An example of usage:
+
+```python
+number a = 5;
+if( a < 10 ) {
+   ...
+   # a is less than 10, so this code is executed
+   ...
+}
+# Code continues execution after executing the code inside if braces
+```
+
+Optionally, another keyword can be added after closing the braces. An `else` statement:
+
+```python
+number a = 5;
+if( a < 10 ) {
+   ...
+   # a is less than 10, so this code is executed
+   ...
+}
+else {
+   ...
+   # If a is bigger than 10, this code is executed.
+   ...
+}
+# More code...
+```
+
+Between braces, a new scope is created. It means that all variables created inside it, are only valid between braces.
+
+### FOR statement
+
+For statement is a loop that iterates over a variable in order to control the number of iterations. The syntax is as follows:
+
+`for( assignation ; boolean comparison ; assignation ) { code }`
+
+The most common usage is something like this:
+
+`for( number i = 0; i < 10 ; i = i + 1 ) { ... }`
+
+Steps of executions are:
+
+ 1. First, a variable `i` is created equal to 0.
+ 2. Comparison is evaluated. If true execute braces, else continue executing code after close brace.
+ 3. Execute the code between braces.
+ 4. Execute the second assignation ( `i = i + 1` ).
+ 5. Go back to step 2.
+
+Between braces, a new scope is created. It means that all variables created inside this loop, are only valid between braces.
 
 ## Functions
 
-### Definition
+Functions are pieces of code that are encapsulated to be executed later (more than one time).
+Examples of functions are on this language when you create a sample `SAMPLE()`. Basically functions have a name, can take arguments and can return a value.
 
-### <a id="functions-examples">Examples</a>
+Calling a function, means:
+
+```python
+# Create a sample variable without a value.
+sample mySample;
+
+# Then call the function SAMPLE() to obtain a value for mySample.
+# SAMPLE, receives a string argument.
+mySample = SAMPLE("path/to/file.wav");
+```
+
+ChordScript gives you a possibility to create your custom functions.
+The syntax to **define** a function is the following:
+
+```python
+# The first word is the data type returned by the function.
+number myFunction( sound aSound ) { # This function receives a sound as parameter and can be used inside the function with the name "aSound"
+    # Some code that can use the sound received as parameter.
+    return aNumber; # This function must return a number, because its the defined data type
+}
+```
+
+Additionally, a function can return a `null` value. In that case, return keyword must be written without any value: `return;`
+
+Between braces, a new scope is created. It means that all variables created inside it, are only valid between braces.
 
 ## Synthesis
 
-### Concepts
-
-### Operations
-
-### <a id="synthesis-examples">Examples</a>
+Synthesis, is the process to create a new sound operating simpler sounds. It can be as complex as you want, and a lot of concepts can be applied to synthesize professionally.
+Basically, all operations and methods explained in the sound type are useful to synthesize. An interesting concept you may read about is [fourier series](https://en.wikipedia.org/wiki/Fourier_series), and visit the [synthesis tutorial]().
 
 ## Pre-defined variables
+
+ChordScript defines some variables and functions to simplify and make easy to program.
+Here is a list of defined variables:
+
+**Notes**
+
+Notes are defined to replace frequencies and uses a simple nomenclature. Starting from C1 (the lowest C of the first octave) and ends in B7 (the highest B in the seventh octave)
+
+ - `C1`
+ - `Cs1` = `Db1`
+ - `D1`
+ - `Ds1` = `Eb1`
+ - ...
+ - `As7` = `Bb7`
+ - `B7`
+
+**Sounds**
+
+As you see, sounds can be combined to generate new sounds, but basic sounds are:
+
+ - `S_SIN` a sinusoidal wave
+ - `S_SQUARE` a squared wave
+ - New sounds incoming..
+
+This is the list of defined functions:
+
+ - `sample SAMPLE( string )` receives the path of a file and returns a sample
+ - `null STOP()` stops all the sound
+ - `null START_RECORDING()` start recording all sound to be stored in a file
+ - `null STOP_RECORDING()` stop recording and dump the .wav file
+ - `null START_SERVER()` start the Jack server if it's not running
+ - `null RESTART_SERVER()` stop and start the server again
+ - `null KILL_SERVER()` stop the Jack server
