@@ -13,7 +13,7 @@ This documentation is a detailed description of the main syntax and characterist
 
 2. **[Language basics](#language-basics)**
 
-    - [What CS do?](#what-cs-do?)
+    - [What CS do?](#what-cs-do)
 
     - [General syntax](#general-syntax)
 
@@ -81,7 +81,7 @@ This documentation is a detailed description of the main syntax and characterist
 
 ## Language basics
 
-### What CS do?
+### <a id="what-cs-do">What CS do</a>
 
 *ChordScript* is a [dynamic](https://en.wikipedia.org/wiki/Dynamic_programming_language), [strongly typed](https://en.wikipedia.org/wiki/Strong_and_weak_typing) and  [interpreted language](https://en.wikipedia.org/wiki/Interpreted_language#:~:text=An%20interpreted%20language%20is%20a,program%20into%20machine%2Dlanguage%20instructions.), that executes code to generate sounds. In order to execute sounds on different operative systems, it needs to "connect" with different sound systems and drivers.
 
@@ -664,15 +664,15 @@ Here is a list of defined variables:
 
 **Notes**
 
-Notes are defined to replace frequencies and uses a simple nomenclature. Starting from C1 (the lowest C of the first octave) and ends in B7 (the highest B in the seventh octave)
+Notes are defined to replace frequencies and uses a simple nomenclature. Starting from C0 (the lowest C of the first octave) and ends in B8 (the highest B in the ninth octave)
 
- - `C1`
- - `Cs1` = `Db1`
- - `D1`
- - `Ds1` = `Eb1`
+ - `C0`
+ - `Cs0` = `Db0`
+ - `D0`
+ - `Ds0` = `Eb0`
  - ...
- - `As7` = `Bb7`
- - `B7`
+ - `As8` = `Bb8`
+ - `B8`
 
 **Sounds**
 
