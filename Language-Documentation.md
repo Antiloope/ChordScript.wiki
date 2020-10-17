@@ -1,4 +1,4 @@
-languagelanguage# Welcome to ChordScript language documentation
+# Welcome to ChordScript language documentation
 
 ## Intro
 
