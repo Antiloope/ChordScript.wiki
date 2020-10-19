@@ -446,7 +446,7 @@ This data type has the following methods and operators:
 
   - `play( number = 1 )`
 
-  This method play the sample once and takes one parameter. It is a time factor that multiplies the duration of the sample. By default this value is 1. For example if you call this method with a 0.5 the sample is played at double speed.
+  This method play the sample once and takes one parameter. It is a time factor that multiplies the reproduction speed of the sample. By default this value is 1. For example if you call this method with a 0.5 the sample is played at half normal speed.
 
   ```python
   # Define a sample variable
@@ -455,7 +455,7 @@ This data type has the following methods and operators:
   # Play the sample once
   mySample.play();
 
-  # Play the sample once at the same time but at half speed
+  # Play the sample once at the same time but at double speed
   mySample.play(2);
   ```
 
