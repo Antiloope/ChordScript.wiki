@@ -157,6 +157,7 @@ Some examples of numbers could be `number myNumber = 1;` or `number mySecondNumb
 
 Only a dot can be used to separate decimal part, comma it's not allowed.
 Valid operations with numbers are addition `+`, subtraction `-`, multiplication `*` and division `/`
+Additionally you can call the operator `++` and `--` to add/subtract one and assign the number again to the same variable.
 
 #### boolean
 
@@ -609,14 +610,14 @@ For statement is a loop that iterates over a variable in order to control the nu
 
 The most common usage is something like this:
 
-`for( number i = 0; i < 10 ; i = i + 1 ) { ... }`
+`for( number i = 0; i < 10 ; i++ ) { ... }`
 
 Steps of executions are:
 
  1. First, a variable `i` is created equal to 0.
  2. Comparison is evaluated. If true execute braces, else continue executing code after close brace.
  3. Execute the code between braces.
- 4. Execute the second assignation ( `i = i + 1` ).
+ 4. Execute the second assignation ( `i++ (i = i + 1)` ).
  5. Go back to step 2.
 
 Between braces, a new scope is created. It means that all variables created inside this loop, are only valid between braces.
