@@ -31,6 +31,24 @@ This documentation is a detailed description of the main syntax and characterist
 
         - [argument](#argument)
 
+          - [push](#argument-push)
+
+          - [pop](#argument-pop)
+
+        - [argument](#array)
+
+          - [size](#array-size)
+
+          - [at](#array-at)
+
+          - [append](#array-append)
+
+          - [insert](#array-insert)
+
+          - [remove](#array-remove)
+
+          - [pop](#array-pop)
+
     - [Playables](#playables)
 
         - [sound](#sound)
@@ -118,13 +136,59 @@ This demo, shows a lot of capabilities of the language. In order to read simpler
 **Base with simple chords**
 
 ```python
-** Insert example here **
+sound mySound = S_SIN * 0.3;
+
+number quarter = 2; # in seconds
+number eighth = quarter / 2; # in seconds
+
+array scale = [C5,D5,E5,F5,G5,A5,B5,C6,D6];
+
+# Definition of some chords
+array c = [C5,E5,G5];
+array a = [C5,E5,A5];
+# Another chord but defined using the scale
+array d = [scale.at(0),scale.at(3),scale.at(5)];
+
+argument song = (); # This argument holds all the song chords
+
+song.push((c,quarter));
+song.push((a,quarter));
+song.push((d,quarter));
+song.push((c,quarter));
+
+mySound.play(
+	song
+);
+
+# Define a lead sound
+sound myLead = S_SQUARE.freqModulation(S_SIN(5) * 0.7);
+
+argument melody = ();
+
+# Play a scale
+for(number i = 0; i < 8; i++) {
+	melody.push(([scale.at(i)],eighth));
+}
+
+myLead.play(melody);
 ```
 
 **Synthesize using loops**
 
 ```python
-** Insert example here **
+sound mySound = S_SIN * S_SIN.freqModulation(S_SIN(4)) * S_SIN.freqFactor(2);
+
+mySound.play([A4]);
+
+mySound.loop(
+	([D5],1),
+	([Ds5],0.4)
+);
+
+mySound.loop(
+	([0],0.9),
+	([Cs5],0.4)
+);
 ```
 
 ## Data types and methods
@@ -136,8 +200,8 @@ There are a list with all data types in *ChordScript*:
  - `boolean`
  - `string`
  - `argument`
+ - `array`
  - `group` (not implemented yet)
- - `array` (not implemented yet)
 
 **Playables**
  - `sound`
@@ -203,6 +267,154 @@ myFunction(myArgument); # Here myFunction is called with the argument (10,1)
 ```
 
 So, this allows you to set argument values before calling the function.
+
+##### <a id="argument-push">*push*</a>
+
+  - `push(argument)`
+
+  Arguments works as a (stack)[https://en.wikipedia.org/wiki/Stack_(abstract_data_type)]. So, it has push and pop methods. The value passed as argument, is attached as the last element in the argument stack.
+
+  ```python
+  argument myArgument = (4, 5, 6);
+
+  # Call the method to add another number at the end
+  myArgument.push( 7 );
+
+  # At this moment, the argument is (4, 5, 6, 7)
+  ```
+
+##### <a id="argument-pop">*pop*</a>
+
+  - `pop()`
+
+  Arguments works as a (stack)[https://en.wikipedia.org/wiki/Stack_(abstract_data_type)]. So, it has push and pop methods. This method does not take arguments and it removes the last element of the argument stack.
+
+  ```python
+  argument myArgument = (4, 5, 6);
+
+  # Call the pop method
+  myArgument.pop();
+
+  # At this moment, the argument is (4, 5)
+  ```
+
+---
+
+#### Array
+
+Arrays are elements between brackets separated by commas. It is a way to store things that can be accessed and removed later. To modify the array, it has some methods detailed below. It works as a (linked list)[https://en.wikipedia.org/wiki/Linked_list] but with some 'overloaded' methods like insertion/deletion in a particular position.
+
+Here is a definition example:
+
+```python
+...
+
+# Here we creates an array. It can hold elements of any type.
+array myArray = [1, 3, 6, "hi", S_SIN];
+
+...
+```
+
+If you insert a variable inside an array, a copy of the value is inserted. So, you can change the variable value later, but the value in the array will still being the same.
+
+##### <a id="array-size">*size*</a>
+
+  - `size()`
+
+  This method returns the number of elements currently stored in the array.
+
+  Here is an example usage:
+
+  ```python
+  array myArray = [3, 5, 6, 7];
+
+  number aNumber = myArray.size();
+
+  # aNumber is equal to 4;
+  ```
+
+##### <a id="array-at">*at*</a>
+
+  - `at(number)`
+
+  It takes an integer greater or equal than 0 as argument and returns a copy of the element stored in that position of the array. So you can modify the returned element without changing the stored value. Positions in an array starts at index 0. So, if an array holds 3 elements, the first element is stored in the position 0 and the last one is stored in the position 2.
+
+  Here is an example usage:
+
+  ```python
+  array myArray = [3, 5, 6];
+
+  number aNumber = myArray.at(1);
+
+  # aNumber is equal to 5
+  ```
+
+##### <a id="array-append">*append*</a>
+
+  - `append(element)`
+
+  This method insert a copy of the element passed as argument in the last position of the array, increasing the size of the array by one.
+
+  Here is an example usage:
+
+  ```python
+  array myArray = [3, 5, 6];
+
+  myArray.append(7);
+
+  # Now, myArray is [3, 5, 6, 7];
+  ```
+
+##### <a id="array-insert">*insert*</a>
+
+  - `insert(number, element)`
+
+  This method receives two parameters, a position to store the value and the element to store in that position. The number must be greater or equal than 0 because it represents a position of the array. Elements after the position are moved, in order to insert the element in that position. Array size is increased by one.
+
+  A copy of the value are inserted, so you can modify the value of the element later and the value inside the array still being the same.
+
+  Here is an example usage:
+
+  ```python
+  array myArray = [3, 5, 6];
+
+  myArray.insert(1, "water");
+
+  # Now, myArray is [3, "water", 5, 6];
+  ```
+
+##### <a id="array-remove">*remove*</a>
+
+  - `remove(number)`
+
+  This method removes an element of the array, so array size is reduced by one. The number received as parameter, must be greater or equal than 0 because it represents a position in the array.
+
+  Here is an example usage:
+
+  ```python
+  array myArray = [3, 5, 6];
+
+  myArray.remove(1);
+
+  # Now, myArray is [3, 6];
+  ```
+
+##### <a id="array-pop">*pop*</a>
+
+  - `pop()`
+
+  This method removes the last element of the array, so array size is reduced by one.
+
+  Here is an example usage:
+
+  ```python
+  array myArray = [3, 5, 6];
+
+  myArray.pop();
+
+  # Now, myArray is [3, 5];
+  ```
+
 
 ---
 
