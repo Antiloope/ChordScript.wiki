@@ -35,13 +35,13 @@ This documentation is a detailed description of the main syntax and characterist
 
           - [pop](#argument-pop)
 
-        - [argument](#array)
+        - [array](#array)
 
           - [size](#array-size)
 
           - [at](#array-at)
 
-          - [append](#array-append)
+          - [push](#array-push)
 
           - [insert](#array-insert)
 
@@ -349,9 +349,9 @@ If you insert a variable inside an array, a copy of the value is inserted. So, y
   # aNumber is equal to 5
   ```
 
-##### <a id="array-append">*append*</a>
+##### <a id="array-push">*push*</a>
 
-  - `append(element)`
+  - `push(element)`
 
   This method insert a copy of the element passed as argument in the last position of the array, increasing the size of the array by one.
 
@@ -360,7 +360,7 @@ If you insert a variable inside an array, a copy of the value is inserted. So, y
   ```python
   array myArray = [3, 5, 6];
 
-  myArray.append(7);
+  myArray.push(7);
 
   # Now, myArray is [3, 5, 6, 7];
   ```
@@ -414,7 +414,6 @@ If you insert a variable inside an array, a copy of the value is inserted. So, y
 
   # Now, myArray is [3, 5];
   ```
-
 
 ---
 
@@ -530,7 +529,7 @@ This data types allows you to synthesize sounds. This type has the following met
   sound myPannedSound = S_SIN.setPanning(mySound);
 
   # Play this bass with a fast panning change between channels during 1 second
-  mySound.play( [100], 1 );
+  myPannedSound.play( [100], 1 );
   ```
 
 ##### <a id="sound-constantfreq">*constantFreq*</a>
@@ -855,9 +854,9 @@ The syntax to **define** a function is the following:
 
 ```python
 # The first word is the data type returned by the function.
-number myFunction( sound aSound ) { # This function receives a sound as parameter and can be used inside the function with the name "aSound"
+sound myFunction( sound aSound ) {   # This function receives a sound as parameter and can be used inside the function with the name "aSound"
     # Some code that can use the sound received as parameter.
-    return aNumber; # This function must return a number, because its the defined data type
+    return aSound.setPanning(0.2);  # This function must return a number, because its the defined data type
 }
 ```
 
